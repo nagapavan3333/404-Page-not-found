@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Page Not Found</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      /* Updated gradient background with a soft green */
+      background: linear-gradient(120deg, #e0e7ef 0%, #b6f0c2 35%, #c9d6ff 65%, #e2e2e2 100%);
+    }
+    .notfound-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Transparent to let the body gradient show */
+      background: transparent;
+    }
+    .notfound-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+      filter: blur(1px) brightness(1.05);
+    }
+    .notfound-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #2e3140;
+      padding: 2.5rem 3rem;
+      border-radius: 1.5rem;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 32px 0 rgba(40, 48, 72, 0.10);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid #e0e7ef;
+    }
+    .notfound-title {
+      font-size: 7rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      margin: 0 0 0.5rem 0;
+      color: #5b6b92;
+      text-shadow: 0 2px 20px #c9d6ff40;
+    }
+    .notfound-subtitle {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 0 0 1rem 0;
+      color: #3a3d4d;
+      text-shadow: 0 0 8px #e0e7ef60;
+    }
+    .notfound-desc {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: #6c7a89;
+      text-shadow: 0 0 6px #e0e7ef30;
+    }
+    .notfound-home-btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(90deg, #6a82fb 0%, #fc5c7d 100%);
+      border: none;
+      border-radius: 2rem;
+      box-shadow: 0 2px 8px #c9d6ff40;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      text-shadow: 0 0 8px #fff, 0 0 16px #c9d6ff60;
+    }
+    .notfound-home-btn:hover {
+      background: linear-gradient(90deg, #fc5c7d 0%, #6a82fb 100%);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 4px 16px #fc5c7d40;
+    }
+    @media (max-width: 600px) {
+      .notfound-title {
+        font-size: 3.5rem;
+      }
+      .notfound-content {
+        padding: 1.2rem 0.5rem;
+      }
+    }
+
+    /* Animated gradient overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      /* Add a green stop to the animated overlay */
+      background: linear-gradient(120deg, #e0e7ef 0%, #b6f0c2 30%, #c9d6ff 60%, #fc5c7d 100%);
+      opacity: 0.45;
+      animation: gradientMove 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes gradientMove {
+      0% {
+        background-position: 0% 50%;
+      }
+      100% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Subtle noise overlay for texture */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.13;
+      background: url('https://www.transparenttextures.com/patterns/noise.png');
+      mix-blend-mode: multiply;
+    }
+  </style>
+</head>
+<body>
+  <div class="notfound-container">
+    <canvas class="notfound-bg"></canvas>
+    <div class="notfound-content">
+      <h1 class="notfound-title">404</h1>
+      <h2 class="notfound-subtitle">Page Not Found</h2>
+      <p class="notfound-desc">Sorry, the page you are looking for does not exist or has been moved.</p>
+      <a href="/" class="notfound-home-btn">Go Home</a>
+    </div>
+  </div>
+  <script>
+    const canvas = document.querySelector('.notfound-bg');
+    const ctx = canvas.getContext('2d');
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    // Updated soft, harmonious color palette
+    const softColors = [
+      'rgba(106, 130, 251, 0.13)', // blue
+      'rgba(252, 92, 125, 0.12)',  // pink
+      'rgba(201, 214, 255, 0.15)', // light blue
+      'rgba(236, 233, 252, 0.13)', // off-white
+      'rgba(91, 107, 146, 0.14)',  // muted blue
+      'rgba(108, 122, 137, 0.13)', // blue-gray
+      'rgba(182, 240, 194, 0.15)'  // soft green (added)
+    ];
+
+    // Floating circles
+    const circles = Array.from({ length: 18 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 30 + Math.random() * 60,
+      dx: (Math.random() - 0.5) * 0.3,
+      dy: (Math.random() - 0.5) * 0.3,
+      color: softColors[Math.floor(Math.random() * softColors.length)]
+    }));
+
+    // Gentle moving lines
+    const lines = Array.from({ length: 6 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      length: 120 + Math.random() * 180,
+      angle: Math.random() * Math.PI * 2,
+      speed: 0.05 + Math.random() * 0.08,
+      color: softColors[Math.floor(Math.random() * softColors.length)]
+    }));
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      // Draw circles
+      for (let c of circles) {
+        ctx.save();
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, 2 * Math.PI);
+        ctx.fillStyle = c.color;
+        ctx.fill();
+        ctx.restore();
+        c.x += c.dx;
+        c.y += c.dy;
+        if (c.x < -c.r) c.x = width + c.r;
+        if (c.x > width + c.r) c.x = -c.r;
+        if (c.y < -c.r) c.y = height + c.r;
+        if (c.y > height + c.r) c.y = -c.r;
+      }
+      // Draw lines
+      for (let l of lines) {
+        ctx.save();
+        ctx.globalAlpha = 0.5;
+        ctx.strokeStyle = l.color;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(l.x, l.y);
+        ctx.lineTo(
+          l.x + Math.cos(l.angle) * l.length,
+          l.y + Math.sin(l.angle) * l.length
+        );
+        ctx.stroke();
+        ctx.restore();
+        l.x += Math.cos(l.angle) * l.speed;
+        l.y += Math.sin(l.angle) * l.speed;
+        if (l.x < -l.length) l.x = width + l.length;
+        if (l.x > width + l.length) l.x = -l.length;
+        if (l.y < -l.length) l.y = height + l.length;
+        if (l.y > height + l.length) l.y = -l.length;
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
